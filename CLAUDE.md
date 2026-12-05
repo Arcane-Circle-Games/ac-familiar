@@ -259,6 +259,10 @@ Use Discord ActionRows with ButtonBuilders for navigation (see `/games` command 
 **Rich Embeds Pattern**:
 Use EmbedBuilder for formatted responses with game/campaign information (see `/game-info` command).
 
+## Bug Forums
+
+The forum-to-issue flows moved to the karakos household cron `ac-forum-sync` on 2026-12-04. The bot no longer runs `threadCreate`/`threadUpdate` listeners (`src/listeners/forumReports.ts` and `src/services/issueCloseSync.ts` were removed), and the `/webhooks/github` and `/webhooks/github/resync` routes are gone. `src/services/github.ts` stays: the `/bug` command uses `createBugIssue`.
+
 ## Known Limitations
 
 - Account linking requires OAuth via web platform (405 on `/users/link-discord` endpoint)
