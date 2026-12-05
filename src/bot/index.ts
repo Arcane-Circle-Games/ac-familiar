@@ -39,7 +39,6 @@ import {
   handleBugReportSubmission
 } from '../commands/bug';
 import { handleWikiLinks } from '../listeners/wikiLinks';
-import { handleForumReport, handleForumClosure } from '../listeners/forumReports';
 
 export class ArcaneBot {
   public client: ArcaneClient;
@@ -56,10 +55,7 @@ export class ArcaneBot {
 
   private setupMessageListeners() {
     this.client.on('messageCreate', handleWikiLinks);
-    // Forum posts in the configured report channels → GitHub issues.
-    this.client.on('threadCreate', handleForumReport);
-    // Post marked "100% Complete" → close the linked GitHub issue.
-    this.client.on('threadUpdate', handleForumClosure);
+    // Bug-forum filing and sync run from the household cron (karakos bin/ac-forum-sync.py) since 2026-12-04.
   }
   
   private setupInteractionHandlers() {
